@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario + DOM</title>
+    <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="shortcut icon" href="assets/form4.webp" type="image/x-icon">
+    <link rel="stylesheet" href="./bootstrap-icons-1.13.1/bootstrap-icons.css">
+</head>
+
+<body style="padding: 20px; background-color: rgba(0, 82, 153, 0.507);">
+
+    <!--
+    <nav class="navbar bg-body-dark">
+        <div class="container-fluid" style="justify-content: center; display: flex;">
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                <button class="btn btn-outline-info" type="submit">Buscar</button>
+            </form>
+        </div>
+    </nav>-->
+
+    <h3 style="color: rgba(0, 9, 36, 1);"><i>Filtros</i></h3>
+    <div class="container">
+        <div class="row" style="justify-content: center; display: flex;">
+            <div class="col-md-5">
+                <select class="form-control" name="" id="propiedad">
+                    <option value="todos">Todos los Productos</option>
+                    <option value="marca">Marca</option>
+                    <option value="nombre">Nombre</option>
+                    <option value="precio">Precio</option>
+                </select>
+            </div>
+            <div class="col-md-5">
+                <input class="form-control" type="text" name="" id="valor" placeholder="Valor para aplicar">
+            </div>
+            <div class="col-md-2" style="padding: 10px; justify-content: space-around; display: flex;">
+                <button id="aplicarfiltro" class="btn btn-info">Aplicar Filtro</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mb-3">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="container-fluid" id="contenedor"></div>
+            </div>
+            <div class="col-md-4">
+                <div>
+                    <input type="text" id="productId" required class="form-control mt-3" placeholder="ID">
+                    <p id="errorId" style="padding-top: 15px;"></p>
+                </div>
+                <div>
+                    <input type="text" id="productName" required class="form-control mt-3" placeholder="Nombre">
+                    <p id="errorName" style="padding-top: 15px;"></p>
+                </div>
+                <div>
+                    <input type="text" id="productMark" required class="form-control mt-3" placeholder="Marca">
+                    <p id="errorMark" style="padding-top: 15px;"></p>
+                </div>
+                <div>
+                    <input type="text" id="productDescrip" required class="form-control mt-3" placeholder="Descripcion">
+                    <p id="errorDescrip" style="padding-top: 15px;"></p>
+                </div>
+                <div>
+                    <input type="text" id="productPrice" required class="form-control mt-3" placeholder="Precio">
+                    <p id="errorPrice" style="padding-top: 15px;"></p>
+                </div>
+                <div>
+                    <input type="text" id="productStock" required class="form-control mt-3" placeholder="Stock">
+                    <p id="errorStock" style="padding-top: 15px;"></p>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <button id="boton-crear" class="btn btn-primary mt-3"><i class="bi bi-check"></i></button>
+                         <button id="boton-update" class="btn btn-info mt-3"><i class="bi bi-pencil"></i></button>
+                    </div>
+                    <div class="col-6">
+                        <p id="error"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--
+    <h1><i>Formulario</i></h1>
+    
+    <div class="row">
+        <div class="col-3"></div>
+        <div class="col-6">
+            <div class="row">
+                <label for="nombre" class="form-label">Nombre: <input type="text" name="" id="nombre" placeholder="Nombre de la persona" class="form-control"></label>
+            </div>
+            <div class="row">
+                <label for="dni" class="form-label">DNI: <input type="text" name="" id="dni" placeholder="Introducir el DNI" class="form-control"></label>
+            </div>
+            <div class="row">
+                <label for="edad" class="form-label">Edad: <input type="number" name="" id="edad" placeholder="Introducir la Edad" class="form-control"></label>
+            </div>
+            <div class="row">
+                <button class="btn btn-danger" id="enviar">Enviar</button>
+            </div>
+        </div>
+        <div class="col-3"></div>
+    </div>
+    -->
+
+    <!--<ul style="margin-top: 50px;" id="listado"></ul>-->
+
+    <!--
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+                <th>NOMBRE</th>
+                <th>DNI</th>
+                <th>EDAD</th>
+            </tr>
+        </thead>
+        <tbody id="tbody">
+
+        </tbody>
+    </table>
+    -->
+
+    <table class="table table-info table-striped">
+        <thead>
+            <tr>
+                <th>NOMBRE</th>
+                <th>MARCA</th>
+                <th>DESCRIPCION</th>
+                <th>PRECIO</th>
+                <th>STOCK</th>
+                <th>ACCIONES</th>
+            </tr>
+        </thead>
+        <tbody id="tbody">
+
+        </tbody>
+    </table>
+
+    <p class="text" style="color: rgba(0, 9, 36, 1);">SUBTOTAL: $<strong id="subtotal">0</strong></p>
+
+    <button class="btn btn-danger" id="reset"></button>
+
+    <script src="./formulario.js"></script>
+    <script src="bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
